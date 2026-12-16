@@ -1,142 +1,129 @@
-# 🐍 PyFront
+# PyFront
 
-<h3 align="center">Build modern interactive web applications using Python, including frontend logic that actually runs in the browser.</h3>
+**Build modern interactive web applications using Python, including frontend logic that actually runs in the browser.**
 
-<p align="center">
-  A Python-native frontend and full-stack framework that brings real Python execution to the browser.
-</p>
+PyFront is a Python-native frontend and full-stack framework. Write browser UI and application logic in Python, then connect it to a Python ASGI backend when server-side work is needed.
 
-<p align="center">
-  <a href="https://pyfront-website.onrender.com/">Website</a> ·
-  <a href="https://pypi.org/project/pyfront-web/">PyPI</a> ·
-  <a href="https://github.com/pyfront/pyfront">Source Code</a> ·
-  <a href="https://pyfront-website.onrender.com/docs">Documentation</a>
-</p>
+[Website](https://pyfront-website.onrender.com/) · [Documentation](https://pyfront-website.onrender.com/docs) · [GitHub organization](https://github.com/pyfront) · [Framework source](https://github.com/pyfront/pyfront) · [PyPI package](https://pypi.org/project/pyfront-web/)
 
-<p align="center">
-  <a href="https://pypi.org/project/pyfront-web/">
-    <img src="https://img.shields.io/pypi/v/pyfront-web?label=PyPI&color=3775A9" alt="PyPI version">
-  </a>
-  <a href="https://pypi.org/project/pyfront-web/">
-    <img src="https://img.shields.io/pypi/pyversions/pyfront-web" alt="Python versions">
-  </a>
-  <a href="https://github.com/pyfront/pyfront">
-    <img src="https://img.shields.io/github/stars/pyfront/pyfront?style=flat" alt="GitHub stars">
-  </a>
-  <img src="https://img.shields.io/badge/Release-Public%20Alpha-orange" alt="Public Alpha">
-</p>
+[![PyPI version](https://img.shields.io/pypi/v/pyfront-web?label=PyPI&color=3775A9)](https://pypi.org/project/pyfront-web/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pyfront-web)](https://pypi.org/project/pyfront-web/)
+![Public Alpha](https://img.shields.io/badge/Release-Public%20Alpha-orange)
 
----
+**Public Alpha · `0.1.0a1`** — PyFront is experimental and pre-1.0. Public APIs may change; it is not presented as production-ready software.
 
 ## What is PyFront?
 
-PyFront is a Python-native frontend and full-stack framework designed to make Python a first-class language for building modern interactive web applications.
-
-Traditional frontend development often requires developers to work across multiple languages and technologies, typically combining Python on the backend with JavaScript or TypeScript on the frontend.
-
-PyFront takes a different approach.
-
-It brings actual Python execution into the browser using **Pyodide and WebAssembly**, allowing developers to build interactive frontend experiences with Python while connecting to a Python backend through an ASGI-based architecture.
-
-The goal is simple:
-
-**Write your application in Python. Build your interface in Python. Run frontend logic directly in the browser.**
-
-PyFront is being developed to connect the flexibility of Python with the capabilities of modern web applications.
+PyFront runs frontend application code as Python in the browser using **Pyodide and WebAssembly** inside a dedicated Web Worker. Python components and reactive state drive browser UI; a separate **CPython ASGI backend** handles server-side logic. Browser code is visible to users, so secrets and server-only dependencies belong on the backend.
 
 ## Why PyFront?
 
-Python has a mature ecosystem for backend development, automation, scientific computing and application logic. However, building browser-based interfaces traditionally requires switching to a separate frontend language and ecosystem.
-
-PyFront aims to reduce that separation.
-
-With PyFront, developers can work with a Python-native application model across the frontend and backend.
-
-The framework combines:
-
-- Browser-side Python execution.
-- Python-native UI components.
-- Reactive application state.
-- Backend integration through ASGI.
-- Browser and server communication.
-- Graphics and interactive visual experiences.
-- Developer tooling for Python-based workflows.
-
-Rather than treating Python as merely a backend language, PyFront brings it directly into the browser.
-
----
-
-## Core Capabilities
-
-### 🐍 Python in the Browser
-
-Execute actual Python code in the browser using Pyodide and WebAssembly.
-
-PyFront uses a browser-side Python runtime rather than translating application logic into a JavaScript frontend application.
-
-### 🧩 Python-Native Components
-
-Build application interfaces using Python components and a Python-oriented development model.
-
-Create reusable interface elements and organize applications using framework components.
-
-### ⚡ Reactive State
-
-Build interactive applications with reactive state management.
-
-Update interface behavior in response to application state changes using Python-oriented APIs.
-
-### 🔗 Full-Stack Python Architecture
-
-Connect browser-side Python with a Python backend through an ASGI-based application architecture.
-
-Keep frontend and backend application logic within a Python-focused development workflow.
-
-### 🔄 RPC and WebSockets
-
-Communicate between browser-side application logic and the backend using RPC and WebSocket capabilities.
-
-Support interactive experiences that require communication between client and server.
-
-### 🎨 Graphics and Visual Experiences
-
-PyFront includes capabilities for browser-based visual experiences:
-
-- Canvas graphics.
-- SVG rendering.
-- Three.js integration.
-- Interactive visual components.
-- 3D browser experiences.
-
-### 🛠️ Developer Tooling
-
-PyFront includes command-line tooling and application development utilities designed around Python workflows.
-
-The goal is to make creating, running, checking and developing PyFront applications straightforward.
-
----
+- Write frontend application logic and UI in Python rather than building the application frontend in JavaScript.
+- Compose reusable Python components with reactive state.
+- Keep local interactions in the browser and call backend Python explicitly when needed.
+- Build interactive web experiences using browser DOM, Canvas, SVG, and optional WebGL graphics.
+- Use one Python-oriented workflow for browser UI, backend handlers, and the PyFront CLI.
 
 ## Architecture
 
-PyFront combines browser-side Python execution with a Python backend.
+```mermaid
+flowchart LR
+    app["Developer Python application"] --> framework["PyFront framework"]
+    framework --> runtime["Browser runtime<br/>Pyodide + WebAssembly worker"]
+    runtime --> ui["Python components<br/>and reactive state"]
+    ui --> browser["Browser DOM, Canvas,<br/>SVG and WebGL"]
+    ui <-->|RPC / WebSocket| backend["Python ASGI backend<br/>Starlette + Uvicorn"]
+```
 
-```text
-                 PYFRONT APPLICATION
-                         |
-              Python Application Code
-                         |
-              +----------+----------+
-              |                     |
-         Browser Side          Server Side
-              |                     |
-        Pyodide Runtime          CPython
-              |                     |
-        Python Components        ASGI
-              |                     |
-        Reactive State          Backend Logic
-              |                     |
-        Browser APIs            RPC / WebSockets
-              |                     |
-              +----------+----------+
-                         |
-                    Web Browser
+Client-side Python runs in the browser worker; server-side handlers run in the ASGI application. RPC and WebSocket communication connects the two execution environments.
+
+## Features
+
+| Capability | What it provides |
+|---|---|
+| Python components and reactive state | Compose browser interfaces and update them from Python state. |
+| Browser-side Python | Execute client logic with Pyodide compiled to WebAssembly in a Web Worker. |
+| ASGI backend | Run server-side Python handlers with Starlette and Uvicorn. |
+| RPC and WebSockets | Call backend handlers from browser-side Python. |
+| Routing and forms | Build multi-page interfaces and interactive forms. |
+| Canvas and SVG | Create browser-native 2D graphics and vector interfaces. |
+| 3D graphics | Optional Three.js-powered WebGL2 rendering; this capability is still evolving. |
+| CLI tooling | Create, run, check, set up, and diagnose PyFront applications. |
+
+These capabilities are part of the public alpha and may evolve before 1.0.
+
+## Installation
+
+Install the published alpha package from [PyPI](https://pypi.org/project/pyfront-web/):
+
+```bash
+pip install pyfront-web
+```
+
+The distribution is named `pyfront-web`; application code imports it as `pyfront`.
+
+## Quick start
+
+This minimal counter follows the current [official installation guide](https://pyfront-website.onrender.com/docs/installation):
+
+```python
+import pyfront as pf
+
+app = pf.App(title="Hello PyFront")
+
+
+@app.page("/")
+def home():
+    count = pf.state(0)
+    return pf.Page(
+        pf.Column(
+            pf.Heading("Hello, browser!"),
+            pf.Text(lambda: f"Clicks: {count.value}"),
+            pf.Button("Increment", on_click=lambda: count.set(count.value + 1)),
+        )
+    )
+```
+
+Save this as `app.py`, then run `pyfront dev app:app`. See the [installation guide](https://pyfront-website.onrender.com/docs/installation) for environment setup and the [application structure guide](https://pyfront-website.onrender.com/docs/quickstart) for client/server organization.
+
+## Technology stack
+
+- **Python 3.11+** for application and backend code.
+- **Pyodide and WebAssembly** for browser-side Python execution.
+- **Starlette and Uvicorn** for the Python ASGI backend.
+- **WebSocket RPC** for browser-to-backend calls.
+- **Browser DOM, Canvas, SVG, and WebGL2** for rendering; optional 3D uses self-hosted Three.js.
+
+## Project repositories
+
+- [Framework source](https://github.com/pyfront/pyfront), including the [examples directory](https://github.com/pyfront/pyfront/tree/main/examples).
+- [Official website source](https://github.com/pyfront/website).
+- [PyFront organization](https://github.com/pyfront).
+
+## Documentation and resources
+
+[Website](https://pyfront-website.onrender.com/) · [Documentation](https://pyfront-website.onrender.com/docs) · [Installation](https://pyfront-website.onrender.com/docs/installation) · [PyPI](https://pypi.org/project/pyfront-web/) · [Issues](https://github.com/pyfront/pyfront/issues) · [Roadmap](https://github.com/pyfront/pyfront/blob/main/docs/roadmap.md) · [Support](../SUPPORT.md)
+
+## Roadmap
+
+- **Completed:** The published roadmap marks the core Python runtime, routing, Canvas/SVG, and 3D milestones through H4.6 complete.
+- **In progress:** Developer ecosystem work and the criteria for a stable 1.0 release.
+- **Planned:** A component authoring toolkit and plugin system are listed as future work.
+
+See the [full roadmap](https://github.com/pyfront/pyfront/blob/main/docs/roadmap.md) for status details and other planned work. Roadmap items are plans, not release commitments.
+
+## Contributing
+
+Bug reports, feature proposals, and pull requests are welcome. Read the [organization contribution guide](../CONTRIBUTING.md) and follow any additional instructions in the repository you are contributing to.
+
+## Security
+
+Please report vulnerabilities responsibly. Read the [security policy](../SECURITY.md) and use private reporting instructions rather than public issues.
+
+## Community standards
+
+Participation in PyFront repositories is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+
+---
+
+**PyFront · Public Alpha `0.1.0a1`** · [Website](https://pyfront-website.onrender.com/) · [Framework repository](https://github.com/pyfront/pyfront)

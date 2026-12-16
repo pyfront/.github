@@ -1,5 +1,5 @@
-name: Bug report
-description: Report a reproducible problem in this repository
+name: PyFront bug report
+description: Report a reproducible problem in a PyFront repository
 body:
   - type: textarea
     id: summary
@@ -18,10 +18,8 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: Environment
-      description: Include relevant versions, operating system, and other environment details.
-    validations:
-      required: true
+      label: Environment and versions
+      description: Include relevant framework, browser, operating system, or tool versions.
   - type: textarea
     id: logs
     attributes:

@@ -1,5 +1,5 @@
-name: Feature request
-description: Suggest an improvement for this repository
+name: PyFront feature request
+description: Suggest an improvement for a PyFront repository
 body:
   - type: textarea
     id: problem
